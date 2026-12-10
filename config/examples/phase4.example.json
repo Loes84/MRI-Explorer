@@ -1,0 +1,21 @@
+{
+  "_comment": "Copy to config/phase4.json (git-ignored). Brain volumetry with SynthSeg 2.0 (installed separately; see docs/workflow.md). Series numbers are DICOM SeriesNumber values.",
+  "series": {
+    "_comment": "primary: isotropic 3D T1 used for measurements; secondary: a second same-session 3D series for consistency checks; consistency_only: other series (e.g. thick-slice 2D) never used as primary.",
+    "primary": null,
+    "secondary": null,
+    "consistency_only": []
+  },
+  "flair_review": {"_comment": "2D axial FLAIR, 2D axial T2 and a 3D T1 for the exploratory FLAIR/T2 review figures.", "flair": null, "t2": null, "t1_3d": null},
+  "poi_dossier": {"_comment": "Optional extra series for phase4_poi_dossier.py.", "t1_2d": null, "t1_post_3d": null},
+  "reference": {
+    "_comment": "Descriptive reference-sample context (phase4_reference_comparison.py). csv: path relative to the repository root of a table of SynthSeg 2.0 fast-mode volumes you downloaded yourself (see THIRD_PARTY.md). Either fill in sex ('female'/'male') and age (years), or set read_age_sex_from_dicom to true to read them locally from the primary series' DICOM header. age_band: [offset_lo, offset_hi] in years.",
+    "csv": null,
+    "sex": null,
+    "age": null,
+    "read_age_sex_from_dicom": false,
+    "age_band": [-7, 8]
+  },
+  "_poi_comment": "Optional points of interest (scanner RAS, mm) shown in the Slicer brain atlas: [{\"label\": \"P1\", \"ras\": [x, y, z]}].",
+  "points_of_interest": []
+}

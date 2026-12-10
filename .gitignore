@@ -1,0 +1,82 @@
+# =====================================================================
+# MRI-Explorer .gitignore - DENY BY DEFAULT (allowlist model)
+#
+# This is an ADDITIONAL safeguard. It does not replace checking what you
+# commit: run `git status` and `git diff --cached --stat` before every
+# commit, and never commit medical images, results or personal configs.
+# Rule order matters: git applies the LAST matching pattern.
+# =====================================================================
+
+# ---- 1. Ignore everything -------------------------------------------
+*
+
+# ---- 2. Allowlist ----------------------------------------------------
+!*/
+!/.gitignore
+!/.gitattributes
+!/.python-version
+!/pyproject.toml
+!/uv.lock
+!/requirements.txt
+!/README.md
+!/CLAUDE.md
+!/LICENSE
+!/DISCLAIMER.md
+!/THIRD_PARTY.md
+!/Scripts/**/*.py
+!/Scripts/**/README.md
+!/config/examples/*.example.json
+!/docs/*.md
+!/templates/*.md
+!/launchers/*.bat
+!/launchers/README.md
+
+# ---- 3. Hard exclusions (always win) --------------------------------
+# Medical data, dataset-specific configuration and all generated output
+/DICOM/
+/NIfTI/
+/results/
+/Reports/
+/Tools/
+/Models/
+/Literature/
+/config/*.json
+# Medical image and data formats anywhere
+*.dcm
+*.DCM
+*.nii
+*.nii.gz
+*.nrrd
+*.mgz
+*.mrml
+*.seg.nrrd
+*.npy
+*.npz
+*.h5
+*.tfm
+# Images, documents and tables anywhere (outputs)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.tif
+*.tiff
+*.bmp
+*.svg
+*.pdf
+*.html
+*.csv
+*.tsv
+*.xlsx
+*.ctbl
+# Secrets, environments and caches
+.env
+.env.*
+*.key
+*.pem
+.claude/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log

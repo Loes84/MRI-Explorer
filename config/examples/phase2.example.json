@@ -1,0 +1,55 @@
+{
+  "_comment": "Copy to config/phase2.json (git-ignored). Cranial-nerve / skull-base exploration. All coordinates are scanner RAS in mm (as shown in 3D Slicer for NIfTI input) and must be chosen on the images being analysed; null values must be filled before the corresponding script runs. Nothing here is transferable between datasets.",
+  "symmetry": {
+    "_comment": "Series used to estimate the mid-sagittal plane (phase2_symmetry.py); shrink factor per series for speed; reference_series is used when a series has no own estimate.",
+    "series": [],
+    "shrink": {},
+    "reference_series": null
+  },
+  "alignment": {
+    "_comment": "phase2_alignment_check.py: pairs of series to compare visually and points (RAS) to centre the views on.",
+    "pairs": [{"moving": null, "reference": null}],
+    "points": [{"label": "check point 1", "ras": null, "fov_mm": 60, "series": [null, null]}]
+  },
+  "scene": {
+    "_comment": "phase2_slicer_scene.py: series roles t2hr (heavily T2-weighted 3D), t1, t2cor (coronal T2), t1post (post-contrast T1).",
+    "volumes": {
+      "t2hr": {"series": null, "name": "high-res T2"},
+      "t1": {"series": null, "name": "T1"},
+      "t2cor": {"series": null, "name": "coronal T2"},
+      "t1post": {"series": null, "name": "post-contrast T1"}
+    },
+    "start_point_ras": null,
+    "midline_point_ras": null,
+    "fov_mm": {"trigeminal": 110, "orbit": 150, "mirror": 130},
+    "mirror_start_lateral_mm": 18
+  },
+  "asymmetry": {
+    "_comment": "phase2_asymmetry.py: exploratory left-right intensity asymmetry. Boxes are coarse search regions in the symmetric frame (lat = distance from the mid-sagittal plane, y = anterior, z = superior, mm) that the analyst defines; they are not anatomical labels. params per series: the values below are the ones used in the original exploratory analysis, not validated settings.",
+    "series": [],
+    "boxes": {
+      "region_1": {"lat": null, "y": null, "z": null}
+    },
+    "params": {
+      "<series>": {"sigma_mm": 1.0, "z_thr": 4.0, "min_mm3": 10}
+    }
+  },
+  "candidates": {
+    "_comment": "phase2_candidate_views.py: points you want to review. Replace the example entry.",
+    "example_point": {"ras": null, "series": [], "size": 40, "title": ""}
+  },
+  "poi_review": {
+    "_comment": "phase2_poi_review.py: Slicer review of one point of interest with mirrored contralateral views. midsagittal_planes: copy normal_ras / offset_mm per series from results/trigeminal/investigation/symmetry_s<N>.json.",
+    "label": "POI",
+    "ras": null,
+    "volumes": {
+      "t2hr": {"series": null, "name": "high-res T2"},
+      "t1": {"series": null, "name": "T1"},
+      "t2cor": {"series": null, "name": "coronal T2"},
+      "t1post": {"series": null, "name": "post-contrast T1"}
+    },
+    "mirrored_roles": ["t2hr", "t2cor", "t1post"],
+    "fov_mm": {"view1": 50, "view2": 75, "view3": 50},
+    "midsagittal_planes": {}
+  }
+}

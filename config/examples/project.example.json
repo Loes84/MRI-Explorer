@@ -1,0 +1,5 @@
+{
+  "_comment": "Copy to config/project.json (git-ignored). Optional: tells the scripts where the DICOM series folders are. If omitted, every folder below DICOM/ that directly contains files is treated as one series folder.",
+  "dicom_study_subdir": null,
+  "dicom_series_glob": "*"
+}

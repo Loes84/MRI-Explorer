@@ -1,0 +1,39 @@
+{
+  "_comment": "Copy to config/phase3.json (git-ignored). Orbital analysis in 'frame H' (phase3_frame.py): lat = distance from the mid-sagittal plane (mm, positive = lateral, same for both sides), y = anterior along the plane (mm), z = superior (mm). ALL anatomical values (seeds, search windows, limits) are null on purpose: they depend on head position, field of view and anatomy, and must be chosen by inspecting the images being analysed (e.g. with phase3_frame.py and phase3_qc.py). Muscle tracking is semi-automatic and was only checked visually on one dataset; it is not a validated segmentation method.",
+  "series": {
+    "_comment": "muscle: fat-suppressed (post-contrast) 3D T1 on which muscles are tracked; t1: non-fat-suppressed 3D T1 (fat compartments); t2_coronal / t2_axial: optional.",
+    "muscle": null,
+    "t1": null,
+    "t2_coronal": null,
+    "t2_axial": null
+  },
+  "registered_series": null,
+  "_muscles_comment": "One seed per muscle and side, [y, lat, z] in frame H (mm; note the order: anterior position first), placed inside the muscle on a coronal mid-orbit slice. Remove muscles you do not want to track (max. 9). Keys are short labels used in outputs.",
+  "muscles": {
+    "SMG": {"name": "superior muscle group (superior rectus + levator)", "seed": {"R": null, "L": null}},
+    "LR": {"name": "lateral rectus", "seed": {"R": null, "L": null}},
+    "MR": {"name": "medial rectus", "seed": {"R": null, "L": null}},
+    "IR": {"name": "inferior rectus", "seed": {"R": null, "L": null}},
+    "SO": {"name": "superior oblique", "seed": {"R": null, "L": null}}
+  },
+  "tracking_limits": {"_comment": "[min, max] in frame H (mm) limiting the muscle search region.", "lat": null, "y": null, "z": null},
+  "globe_seed_lat_y_z": null,
+  "apex_search": {"_comment": "Window used to locate the orbital apex: lat/z [min, max], level_y [min, max], y_start > y_stop (tracked backwards).", "lat": null, "z": null, "level_y": null, "y_start": null, "y_stop": null},
+  "fat_level_y": null,
+  "registration_roi": {"_comment": "Per-orbit registration ROI in frame H: lat/y/z [min, max].", "lat": null, "y": null, "z": null},
+  "orbit_centre_lat_y_z": null,
+  "tissue_level_box": {"lat": null, "y": null, "z": null},
+  "optic_nerve_seed_y": null,
+  "_optic_nerve_diameter_y_comment": "[y_min, y_max] window (frame H, mm) in which the optic nerve-sheath diameter is averaged.",
+  "optic_nerve_diameter_y": null,
+  "fat_start_y": null,
+  "rim_search": {"_comment": "Lateral orbital rim search: lat/y windows, marrow intensity threshold, minimum lat, expected [lat, y].", "lat": null, "y": null, "marrow_threshold": null, "min_lat": null, "expected_lat_y": null},
+  "temporalis_box": {"lat": null, "y": null, "z": null},
+  "colors": {
+    "SMG": [0.2, 0.45, 0.85], "LR": [0.9, 0.45, 0.15], "MR": [0.15, 0.65, 0.45], "IR": [0.85, 0.65, 0.1],
+    "SO": [0.8, 0.25, 0.3], "ON": [1.0, 0.25, 0.6], "globe": [0.55, 0.7, 0.9], "fat_intraconal": [0.55, 0.85, 0.9],
+    "fat_extraconal": [0.85, 0.75, 0.6], "merged": [0.5, 0.25, 0.7], "poi": [1.0, 0.5, 0.0]
+  },
+  "_poi_comment": "Optional points of interest (scanner RAS, mm) to show in figures and in the Slicer scene: [{\"label\": \"P1\", \"ras\": [x, y, z]}].",
+  "points_of_interest": []
+}
